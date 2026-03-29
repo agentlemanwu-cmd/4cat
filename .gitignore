@@ -1,0 +1,75 @@
+# .gitignore for 4cat Project (React & ASP.NET Core)
+
+### React / Node.js
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# production
+/build
+/dist
+
+# misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+### ASP.NET Core
+bin/
+obj/
+out/
+aspsettings.json
+aspsettings.Development.json
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# Visual Studio files
+.vs/
+[Tt]emp/
+[Log]s/
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Mono auto generated files
+mono_crash.*
+
+# macOS
+.DS_Store
+
+# Local History for Visual Studio Code
+.history/
+
+# Built visual studio downloads
+*.exe
+*.dll
+*.pdb
+
+# Python (if using venv)
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
