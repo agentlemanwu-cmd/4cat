@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一家是貓 | 讓每一次養貓都是幸福體驗</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="一家是貓，提供您最紮實的養貓知識、達人課程整理、互動手作遊戲，以及專業的卡路里與水分精算師，陪您一起與貓咪快樂成長。">
+    <meta name="keywords" content="養貓基礎, 貓咪行為學, 貓 喝水量 計算, 第一次養貓 需要什麼, 貓咪乾糧轉濕糧">
+    
+    <!-- Tailwind CSS (CDN for development) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#9A7B5E',
+                            light: '#E8DFD5',
+                            dark: '#6A5440'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Header Injection Point -->
+    <div id="layout-header"></div>
+
+    <main class="min-h-screen">
+        <!-- Hero Section: Refined Layout -->
+        <section class="relative max-w-7xl mx-auto px-6 sm:px-12 lg:px-24 pt-24 pb-32 lg:pt-40 lg:pb-48 flex flex-col lg:flex-row items-center justify-between gap-16 overflow-hidden">
+            <div class="lg:w-1/2 space-y-10 z-10 animate-reveal stagger-1">
+                <div class="inline-flex items-center space-x-3 px-6 py-2 rounded-full bg-brand-light/30 text-brand text-xs font-bold tracking-[0.2em] uppercase">
+                    <span class="w-2 h-2 rounded-full bg-brand animate-ping"></span>
+                    <span>綻放怪可愛美學</span>
+                </div>
+                <h1 class="text-6xl lg:text-8xl font-bold leading-[1.1] tracking-tighter text-gray-900 font-maru">
+                    從初見，<br>
+                    到<span class="custom-underline">終生守護</span>
+                </h1>
+                <p class="text-xl text-gray-400 max-w-lg leading-relaxed pt-2 font-medium">
+                    為新手貓奴設計的實境知識百科。從日常健康照護、互動遊戲到科學精算工具，讓養貓生活充滿質感與溫度。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 pt-6">
+                    <a href="knowledge.html" class="inline-flex justify-center items-center px-10 py-5 border border-transparent text-base font-bold rounded-full shadow-2xl text-white bg-brand hover:bg-brand-dark transition-all transform hover:-rotate-1 active:scale-95">
+                        新手入門指南
+                    </a>
+                    <a href="tools.html" class="inline-flex justify-center items-center px-10 py-5 border-2 border-brand-light text-brand font-bold rounded-full text-brand bg-white hover:bg-brand-light/20 transition-all active:scale-95">
+                        實用工具區
+                    </a>
+                </div>
+            </div>
+            <div class="lg:w-1/2 relative flex justify-center animate-reveal stagger-3 lg:grid-offset-down group">
+                <div class="absolute inset-0 bg-brand-light/30 rounded-blob filter blur-3xl transform scale-110 -z-10 transition-transform duration-1000 group-hover:scale-125"></div>
+                <!-- Hero Image with floating effect -->
+                <img src="images/hero_cat.png" alt="一家是貓 品牌形象插畫" class="w-full max-w-lg object-contain drop-shadow-2xl transition-all duration-700 group-hover:drop-shadow-[0_45px_45px_rgba(0,0,0,0.15)] hover-float">
+            </div>
+        </section>
+
+        <!-- Easter Egg Module: Premium Card -->
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 animate-reveal stagger-4">
+            <div class="bg-white rounded-[3rem] p-12 sm:p-20 text-center card-shadow relative overflow-hidden border border-gray-100 group">
+                <div class="absolute top-0 right-0 -mt-10 -mr-10 w-48 h-48 bg-brand-light/20 rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
+                <div class="absolute bottom-0 left-0 -mb-10 -ml-10 w-56 h-56 bg-yellow-100/30 rounded-full mix-blend-multiply filter blur-3xl opacity-60"></div>
+                
+                <div class="relative z-10 space-y-8">
+                    <div class="text-6xl group-hover:scale-110 transition-transform duration-700">🔮</div>
+                    <h3 class="text-3xl font-bold text-gray-900 font-maru">今日貓主子心情預測</h3>
+                    <p class="text-gray-500 max-w-md mx-auto leading-relaxed">每次造訪都有機會解鎖隨機冷知識，用一點靈感開始與愛貓的一天。</p>
+                    
+                    <button onclick="triggerEasterEgg()" class="inline-flex items-center px-10 py-4 border border-transparent text-sm font-bold rounded-full shadow-lg text-white bg-gray-900 hover:bg-black transition-all transform active:scale-95">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        看看主子怎麼說
+                    </button>
+                    <div id="easter-egg-result" class="hidden mt-8 p-6 bg-brand-light/20 rounded-2xl text-brand font-bold text-xl inline-block mx-auto min-w-[300px] border border-brand/10"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Sections: Breaking Grid -->
+        <section class="max-w-7xl mx-auto px-6 sm:px-12 lg:px-24 py-32 border-t border-gray-50">
+            <div class="text-center mb-24 animate-reveal stagger-1">
+                <h2 class="text-xs font-bold tracking-[0.4em] text-brand uppercase mb-6 opacity-60">五大核心地圖</h2>
+                <h3 class="text-4xl lg:text-5xl font-bold text-gray-900 font-maru">日常體驗的每一哩路</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
+                <!-- Card 1 -->
+                <a href="knowledge.html" class="group bg-white p-12 rounded-[2.5rem] card-shadow hover-float animate-reveal stagger-2 border border-transparent hover:border-brand-light/30">
+                    <div class="w-16 h-16 bg-brand-light/30 rounded-[1.2rem] flex items-center justify-center text-3xl mb-10 group-hover:bg-brand group-hover:text-white transition-all duration-500 transform group-hover:rotate-6">
+                        📖
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-4 font-maru tracking-wide">小嫩嫰區</h4>
+                    <p class="text-gray-400 leading-relaxed text-sm font-medium">養貓基本知識的完整地圖，提供充滿設計感的引導、領養流程與居家防護計畫。</p>
+                </a>
+                
+                <!-- Card 2: Offset down -->
+                <a href="courses.html" class="group bg-white p-12 rounded-[2.5rem] card-shadow hover-float animate-reveal stagger-3 border border-transparent hover:border-brand-light/30 md:grid-offset-down">
+                    <div class="w-16 h-16 bg-brand-light/30 rounded-[1.2rem] flex items-center justify-center text-3xl mb-10 group-hover:bg-brand group-hover:text-white transition-all duration-500 transform group-hover:-rotate-6">
+                        🎓
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-4 font-maru tracking-wide">達人學堂</h4>
+                    <p class="text-gray-400 leading-relaxed text-sm font-medium">精選課程深度評測，由貓奴主事者視角進行真實推薦，讓您避開學習冤枉路。</p>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="interaction.html" class="group bg-white p-12 rounded-[2.5rem] card-shadow hover-float animate-reveal stagger-4 border border-transparent hover:border-brand-light/30">
+                    <div class="w-16 h-16 bg-brand-light/30 rounded-[1.2rem] flex items-center justify-center text-3xl mb-10 group-hover:bg-brand group-hover:text-white transition-all duration-500 transform group-hover:rotate-12">
+                        🧶
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-4 font-maru tracking-wide">人貓情感區</h4>
+                    <p class="text-gray-400 leading-relaxed text-sm font-medium">15 分鐘輕鬆動能計畫、響片訓練入門與獨家 DIY 益智餵食盒製作教學。</p>
+                </a>
+
+                <!-- Card 4: Offset up -->
+                <a href="tools.html" class="group bg-white p-12 rounded-[2.5rem] card-shadow hover-float animate-reveal stagger-5 border border-transparent hover:border-brand-light/30 lg:grid-offset-up md:grid-offset-down lg:md:grid-offset-up">
+                    <div class="w-16 h-16 bg-brand-light/30 rounded-[1.2rem] flex items-center justify-center text-3xl mb-10 group-hover:bg-brand group-hover:text-white transition-all duration-500">
+                        🧮
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-4 font-maru tracking-wide">互動工具區</h4>
+                    <p class="text-gray-400 leading-relaxed text-sm font-medium">貓食 RER/DER 精算師、乾轉濕進度表與補水計算機，數據化的日常更安心。</p>
+                </a>
+
+                <!-- Card 5 -->
+                <a href="shop.html" class="group bg-white p-12 rounded-[2.5rem] card-shadow hover-float animate-reveal stagger-5 border border-transparent hover:border-brand-light/30 md:col-span-2 lg:col-span-1">
+                    <div class="w-16 h-16 bg-brand-light/30 rounded-[1.2rem] flex items-center justify-center text-3xl mb-10 group-hover:bg-brand group-hover:text-white transition-all duration-500 transform group-hover:-rotate-12">
+                        🛍️
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-4 font-maru tracking-wide">選物電商區</h4>
+                    <p class="text-gray-400 leading-relaxed text-sm font-medium">充滿怪可愛氣息的未來商店。提供原創手作、日本代購精品精品預留區。</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Injection Point -->
+    <div id="layout-footer"></div>
+
+    <!-- Main JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>

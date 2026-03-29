@@ -1,0 +1,123 @@
+/* Custom CSS on top of Tailwind CDN - Upgraded with High-end Japanese Minimalist Aesthetics */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
+
+:root {
+    --brand-primary: #9A7B5E;
+    --brand-secondary: #C8B199;
+    --brand-light: #E8DFD5;
+    --bg-paper: #FAFAF8;
+    --text-main: #4A4A4A;
+}
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background-color: var(--bg-paper);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* Rounded headline style */
+h1, h2, h3, h4, .font-maru {
+    font-family: 'Zen Maru Gothic', sans-serif;
+}
+
+/* Noise Texture Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom shadow for cards */
+.card-shadow {
+    box-shadow: 0 10px 40px rgba(154, 123, 94, 0.05);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-shadow:hover {
+    box-shadow: 0 20px 60px rgba(154, 123, 94, 0.12);
+}
+
+/* Rounded corners for the 'quirky cute' aesthetic */
+.rounded-blob {
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+}
+
+/* Animation: Fade in up with stagger possibility */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-reveal {
+    opacity: 0;
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* Micro-animations */
+.hover-float {
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-float:hover {
+    transform: translateY(-8px);
+}
+
+/* Custom Underline */
+.custom-underline {
+    position: relative;
+    display: inline-block;
+}
+.custom-underline::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 6px;
+    bottom: 2px;
+    left: 0;
+    background-color: var(--brand-light);
+    z-index: -1;
+    border-radius: 4px;
+    transform: scaleX(1.05);
+}
+
+/* Grid Breaking Layouts */
+.grid-offset-up {
+    transform: translateY(-20px);
+}
+.grid-offset-down {
+    transform: translateY(20px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-paper);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--brand-light);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--brand-secondary);
+}

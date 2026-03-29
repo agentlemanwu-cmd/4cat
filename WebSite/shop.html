@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>選物電商：怪可愛的美學生活 | 一家是貓</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="包含品牌原創手作、日本代購精品以及強調視角個性的選物，為您與貓咪的居家生活增添一份怪可愛的溫度。">
+    
+    <!-- Tailwind CSS (CDN for development) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#9A7B5E',
+                            light: '#E8DFD5',
+                            dark: '#6A5440'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Header Injection Point -->
+    <div id="layout-header"></div>
+
+    <main class="min-h-screen">
+        <!-- Section Header -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 animate-reveal stagger-1 text-center">
+            <h1 class="text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 mb-6 font-maru">選物電商：未來的質感拼圖</h1>
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+                初期以「推薦清單」形式為品牌店鋪暖身，逐步建立強調獨特視覺個性的選物品牌，讓每件小物都是故事的一部分。
+            </p>
+        </section>
+
+        <!-- Product Categories Grid -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                
+                <!-- Category 1 -->
+                <div class="group animate-reveal stagger-2">
+                    <div class="aspect-square bg-brand-light/30 rounded-[3rem] p-12 mb-8 relative overflow-hidden flex items-center justify-center transition-all duration-700 hover:rounded-none hover:rotate-2">
+                        <span class="text-9xl group-hover:scale-110 transition-transform duration-700">🧵</span>
+                        <div class="absolute inset-0 bg-brand/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="px-6">
+                        <h3 class="text-2xl font-bold mb-4 font-maru tracking-wide">貓布里手作</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                            日系風格束口袋、貓草包等原創布製品，展現純粹的手感溫度與職人匠心。
+                        </p>
+                        <span class="inline-block px-4 py-1 bg-brand/10 text-brand text-xs font-bold rounded-full mb-6 uppercase tracking-widest">近日推出 / Coming Soon</span>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="group animate-reveal stagger-3 grid-offset-up md:grid-offset-down">
+                    <div class="aspect-square bg-brand-light/20 rounded-[3rem] p-12 mb-8 relative overflow-hidden flex items-center justify-center transition-all duration-700 hover:rounded-none hover:-rotate-2">
+                        <span class="text-9xl group-hover:scale-110 transition-transform duration-700">🗾</span>
+                        <div class="absolute inset-0 bg-brand/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="px-6">
+                        <h3 class="text-2xl font-bold mb-4 font-maru tracking-wide">日本選物趣</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                            從日本親自帶回或代理的稀有貓咪雜貨，兼具質感與設計感，為生活增添話題性。
+                        </p>
+                        <span class="inline-block px-4 py-1 bg-brand/10 text-brand text-xs font-bold rounded-full mb-6 uppercase tracking-widest">限量預購中 / Order Now</span>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="group animate-reveal stagger-4">
+                    <div class="aspect-square bg-yellow-50/50 rounded-[3rem] p-12 mb-8 relative overflow-hidden flex items-center justify-center transition-all duration-700 hover:rounded-none">
+                        <span class="text-9xl group-hover:scale-110 transition-transform duration-700">✨</span>
+                        <div class="absolute inset-0 bg-brand/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="px-6">
+                        <h3 class="text-2xl font-bold mb-4 font-maru tracking-wide">怪可愛美學</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                            不只是好用，還要好看得很有個性。我們為您挑選真正具有品牌視覺個性的日常物件。
+                        </p>
+                        <span class="inline-block px-4 py-1 bg-brand/10 text-brand text-xs font-bold rounded-full mb-6 uppercase tracking-widest">品牌精選 / Curated</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Newsletter / Community Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-gray-100">
+             <div class="bg-brand-light/10 rounded-[4rem] p-12 lg:p-24 flex flex-col lg:flex-row items-center justify-between gap-16 animate-reveal stagger-1">
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-8 font-maru leading-tight">追蹤最新選物消息，<br>不錯過每一份怪可愛的驚喜。</h2>
+                    <p class="text-gray-500 mb-10 leading-relaxed max-w-lg">
+                        我們的選物店鋪正在最後整備中。訂閱我們的電子報，不僅能第一時間獲取優惠資訊，更能看見每件選物背後的設計故事。
+                    </p>
+                    <div class="bg-white p-2 rounded-full border border-brand-light flex items-center shadow-lg">
+                        <input type="email" placeholder="您的電子信箱..." class="flex-1 px-6 py-2 bg-transparent focus:outline-none text-sm">
+                        <button class="bg-brand text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-brand-dark transition-colors">加入等候名單</button>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 flex items-center justify-center">
+                    <div class="w-full aspect-[4/3] bg-white rounded-3xl shadow-2xl flex items-center justify-center text-9xl relative transform -rotate-3 overflow-hidden">
+                        🐈
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-light/30 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Injection Point -->
+    <div id="layout-footer"></div>
+
+    <!-- Main JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>

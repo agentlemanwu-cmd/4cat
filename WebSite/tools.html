@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互動工具：精算師與轉食表 | 一家是貓</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="包含卡路里精算師、水分補給計算機與轉食進度預測，讓日常照護更有科學依據。">
+    
+    <!-- Tailwind CSS (CDN for development) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#9A7B5E',
+                            light: '#E8DFD5',
+                            dark: '#6A5440'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Header Injection Point -->
+    <div id="layout-header"></div>
+
+    <main class="min-h-screen pt-12 pb-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-reveal stagger-1">
+                <div class="inline-block px-4 py-1 bg-brand-light/30 rounded-full text-brand text-xs font-bold mb-4 tracking-widest uppercase">實作科學照護</div>
+                <h1 class="text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 mb-6 font-maru">實用工具：貓奴專屬精算師</h1>
+                <p class="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+                    精準、科學、易懂。提供一系列基於生理數據的照護工具，協助您在日常生活中做出更精明的決定。
+                </p>
+            </div>
+
+            <div class="space-y-20">
+                
+                <!-- Tool 1: Calorie -->
+                <section id="tool-calc" class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start animate-reveal stagger-2">
+                    <div class="bg-white rounded-[2.5rem] p-10 card-shadow border border-gray-100 flex-1">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-8 flex items-center font-maru">
+                            <span class="w-10 h-10 rounded-blob bg-brand text-white flex items-center justify-center mr-4 text-sm">01</span>
+                            卡路里精算師 (RER / DER)
+                        </h2>
+                        <div class="space-y-6">
+                            <div>
+                                <label for="cat-weight" class="block text-sm font-medium text-gray-500 mb-2">貓咪體重 (公斤)</label>
+                                <input type="number" id="cat-weight" step="0.1" class="block w-full border-gray-200 rounded-2xl shadow-sm focus:ring-brand focus:border-brand sm:text-sm p-4 border transition-all" placeholder="例如：4.5">
+                            </div>
+                            <div>
+                                <label for="activity-level" class="block text-sm font-medium text-gray-500 mb-2">生命階段與活動量</label>
+                                <select id="activity-level" class="block w-full border-gray-200 rounded-2xl shadow-sm focus:ring-brand focus:border-brand sm:text-sm p-4 border transition-all">
+                                    <option value="1.2">已結紮成貓 (一般活動量)</option>
+                                    <option value="1.4">未結紮成貓</option>
+                                    <option value="1.0">較少活動 / 胖胖貓減重中</option>
+                                    <option value="2.5">幼貓 (四個月以下)</option>
+                                    <option value="2.0">幼貓 (四個月到成貓)</option>
+                                </select>
+                            </div>
+                            <button onclick="calculateCalories()" class="w-full bg-brand text-white py-4 rounded-full font-bold shadow-lg hover:shadow-xl transition-all transform active:scale-95">更新計算結果</button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 gap-6">
+                        <div class="bg-brand-light/30 rounded-[2rem] p-8 border border-brand/10 text-center flex flex-col justify-center animate-reveal stagger-3">
+                            <span class="text-xs font-bold text-brand uppercase tracking-widest mb-2 opacity-60">基礎代謝 (RER)</span>
+                            <div class="text-4xl font-bold font-maru text-gray-800"><span id="rer-result" class="text-brand">--</span> <span class="text-sm opacity-40">kcal</span></div>
+                        </div>
+                        <div class="bg-brand-dark rounded-[2rem] p-8 text-white text-center flex flex-col justify-center animate-reveal stagger-4 shadow-xl">
+                            <span class="text-xs font-bold text-brand-light uppercase tracking-widest mb-2 opacity-80">每日總熱量需求 (DER)</span>
+                            <div class="text-5xl font-bold font-maru"><span id="der-result">--</span> <span class="text-lg opacity-40">kcal/天</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tool 2: Transition Schedule -->
+                <section id="tool-transition" class="animate-reveal stagger-1">
+                    <div class="bg-white rounded-[2.5rem] p-10 card-shadow border border-gray-100 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-12 opacity-5 scale-150 pointer-events-none">
+                            <span class="text-9xl">🥣</span>
+                        </div>
+                        <div class="max-w-2xl">
+                             <h2 class="text-2xl font-bold text-gray-900 mb-8 flex items-center font-maru">
+                                <span class="w-10 h-10 rounded-blob bg-brand text-white flex items-center justify-center mr-4 text-sm">02</span>
+                                轉食進度預測表
+                            </h2>
+                            <p class="text-gray-500 text-sm mb-10 leading-relaxed">
+                                貓咪腸胃敏感，換糧需採取「七日漸進法」。輸入您的計畫，我們為您產生具體的依循比例。
+                            </p>
+                            
+                            <div class="flex flex-col sm:flex-row gap-6 mb-10">
+                                <div class="flex-1">
+                                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">轉食對象</label>
+                                    <select id="transition-type" class="w-full border-gray-200 rounded-2xl p-4 border focus:ring-brand font-medium">
+                                        <option value="dry-to-wet">乾糧 轉 濕糧</option>
+                                        <option value="old-to-new">舊糧 轉 新糧 (品牌更換)</option>
+                                        <option value="regular-to-raw">熟食 轉 生食</option>
+                                    </select>
+                                </div>
+                                <button onclick="generateSchedule()" class="sm:self-end bg-gray-800 text-white px-8 py-4 rounded-2xl font-bold hover:bg-black transition-colors transform active:scale-95">產出七日進度</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Dynamic Result Area -->
+                        <div id="schedule-container" class="hidden grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 border-t border-gray-50 pt-10">
+                            <!-- JS will inject days here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tool 3: Water -->
+                <section id="tool-water" class="flex flex-col lg:flex-row gap-12 items-stretch animate-reveal stagger-2">
+                    <div class="lg:w-1/3 bg-blue-50/40 rounded-[2.5rem] p-10 border border-blue-100 flex flex-col items-center justify-center text-center">
+                        <span class="text-7xl mb-6">💧</span>
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4 font-maru">水分補給計算機</h2>
+                        <p class="text-xs text-blue-400 font-bold uppercase tracking-widest mb-8">健康指標：飲水量與尿塊觀察</p>
+                        
+                        <div class="w-full space-y-4">
+                            <input type="number" id="water-weight" placeholder="輸入公斤..." class="w-full border-blue-100 bg-white rounded-2xl p-4 border focus:ring-blue-300">
+                             <select id="diet-type" class="w-full border-blue-100 bg-white rounded-2xl p-4 border focus:ring-blue-300 text-sm">
+                                <option value="dry">全乾糧</option>
+                                <option value="wet">全主食罐/生食</option>
+                                <option value="mixed">半濕半乾</option>
+                            </select>
+                            <button onclick="calculateWater()" class="w-full bg-blue-400 text-white py-4 rounded-full font-bold shadow-lg hover:shadow-xl transition-all">獲取補水建議</button>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-2/3 bg-white rounded-[2.5rem] p-10 card-shadow border border-gray-50 flex flex-col justify-center">
+                        <div class="flex items-start space-x-6">
+                            <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-blue-400">📝</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 mb-2">建議報告</h3>
+                                <div id="water-result" class="text-gray-500 text-sm leading-relaxed whitespace-pre-wrap">尚無資料，請輸入您的貓咪資訊以獲得建議。</div>
+                            </div>
+                        </div>
+                        <!-- Decorative Water Wave (CSS purely) -->
+                        <div class="mt-8 h-2 bg-blue-50 rounded-full relative overflow-hidden">
+                            <div id="water-bar" class="absolute top-0 left-0 h-full bg-blue-300 w-0 transition-all duration-1000"></div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Injection Point -->
+    <div id="layout-footer"></div>
+
+    <!-- Main JS -->
+    <script src="js/main.js"></script>
+    <script src="js/calculator.js"></script>
+</body>
+</html>
