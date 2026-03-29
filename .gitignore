@@ -6,6 +6,13 @@
 ##User
 *.md
 *.txt
+/Document
+/skills
+/.agent
+/.vscode
+/.claude
+/.opencode
+
 # dependencies
 /node_modules
 /.pnp
